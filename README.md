@@ -1,4 +1,8 @@
-# ✝ Evangelho
+<p align="center">
+  <img src="ide/assets/icone.png" alt="Ícone da IDE Evangelho: um livro com uma cruz dourada na capa" width="140">
+</p>
+
+<h1 align="center">Evangelho</h1>
 
 > *"No princípio era o Verbo."* — João 1:1
 
