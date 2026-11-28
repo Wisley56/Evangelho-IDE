@@ -1,0 +1,22 @@
+genesis
+// Os doze apóstolos (Mateus 10:2-4) — listas, índices e laços
+
+batizar apostolos = ["Pedro", "André", "Tiago", "João", "Filipe", "Bartolomeu",
+                     "Tomé", "Mateus", "Tiago, filho de Alfeu", "Tadeu",
+                     "Simão", "Judas Iscariotes"];
+
+pregar "Jesus chamou " + tamanho(apostolos) + " apóstolos:";
+multiplicai i de 0 ate tamanho(apostolos) - 1 {
+    pregar "  " + (i + 1) + ". " + apostolos[i];
+}
+
+// Judas é substituído por Matias (Atos 1:26)
+apostolos[11] = "Matias";
+pregar "Após Atos 1:26, o último é " + apostolos[-1] + ".";
+
+// contagem regressiva automática: de 3 ate 1
+multiplicai n de 3 ate 1 {
+    pregar "O galo cantará em " + n + "...";
+}
+pregar "Pedro negou três vezes. (Lucas 22:61)";
+apocalipse

@@ -1,0 +1,15 @@
+genesis
+mandamento AMAR_O_PROXIMO = 1;
+batizar discipulos = 12;
+
+AMAR_O_PROXIMO = 0;
+pregar discipulo;
+batizar discipulos = 11;
+consumado;
+ressuscitar 3;
+
+parabola curar(cego) {
+    ressuscitar "Vê!";
+}
+pregar curar();
+apocalipse

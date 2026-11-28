@@ -1,0 +1,23 @@
+genesis
+// Sequência de Fibonacci com 'vigiai' (enquanto) e listas
+
+batizar seq = [0, 1];
+vigiai (tamanho(seq) < 15) {
+    batizar n = tamanho(seq);
+    acrescentar(seq, seq[n - 1] + seq[n - 2]);
+}
+pregar "Fibonacci: " + seq;
+
+// 'perdoai' (continue) pula os ímpares; 'consumado' (break) encerra
+batizar pares = [];
+multiplicai i de 0 ate tamanho(seq) - 1 {
+    discernir (seq[i] > 200) {
+        consumado;
+    }
+    discernir (seq[i] % 2 != 0) {
+        perdoai;
+    }
+    acrescentar(pares, seq[i]);
+}
+pregar "Pares até 200: " + pares;
+apocalipse

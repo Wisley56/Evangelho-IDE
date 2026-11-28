@@ -1,0 +1,17 @@
+genesis
+// Entrada do usuário com 'ouvir' ("Quem tem ouvidos, ouça" — Mt 11:15)
+
+batizar nome = "";
+batizar vezes = 0;
+
+pregar "Qual é o seu nome?";
+ouvir nome;
+pregar "Quantas vezes devemos perdoar? (Mateus 18:22)";
+ouvir vezes;
+
+discernir (vezes == 70 * 7) {
+    pregar "Isso mesmo, " + nome + "! Setenta vezes sete.";
+} senao {
+    pregar nome + ", Jesus disse: não até sete, mas até setenta vezes sete (" + 70 * 7 + ").";
+}
+apocalipse

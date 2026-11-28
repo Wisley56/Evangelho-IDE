@@ -1,0 +1,32 @@
+genesis
+// A multiplicação dos pães e peixes (João 6:1-14)
+
+mandamento MULTIDAO = 5000;
+batizar paes = 5;
+batizar peixes = 2;
+batizar milagres = 0;
+
+pregar "Um menino tem " + paes + " pães e " + peixes + " peixes.";
+
+vigiai (paes < MULTIDAO) {
+    paes = paes * 2;
+    peixes = peixes * 2;
+    milagres = milagres + 1;
+}
+
+pregar "Depois de " + milagres + " multiplicações: " + paes + " pães e " + peixes + " peixes.";
+
+batizar cestos = 0;
+multiplicai sobra de 1 ate 12 {
+    cestos = cestos + 1;
+}
+pregar "E recolheram " + cestos + " cestos de sobras.";
+
+discernir (paes >= MULTIDAO e peixes > 0) {
+    pregar "Todos comeram e ficaram saciados.";
+} ou_entao (paes > 0) {
+    pregar "Quase todos comeram.";
+} senao {
+    pregar "Não havia pão.";
+}
+apocalipse

@@ -1,0 +1,24 @@
+genesis
+/* Fatorial recursivo e iterativo.
+   "Ressuscitar" devolve o valor da parábola. */
+
+parabola fatorial(n) {
+    discernir (n <= 1) {
+        ressuscitar 1;
+    }
+    ressuscitar n * fatorial(n - 1);
+}
+
+parabola fatorial_iterativo(n) {
+    batizar resultado = 1;
+    multiplicai i de 2 ate n {
+        resultado = resultado * i;
+    }
+    ressuscitar resultado;
+}
+
+multiplicai n de 0 ate 10 {
+    pregar texto(n) + "! = " + fatorial(n);
+}
+pregar "Conferindo: 12! = " + fatorial_iterativo(12);
+apocalipse

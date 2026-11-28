@@ -1,0 +1,11 @@
+genesis
+batizar paes = 5
+pregr "Bem-aventurados os mansos";
+discernir paes > 3 {
+    pregar "muitos pães";
+}
+batizar = 10;
+multiplicai i de 1 12 {
+    pregar i;
+}
+apocalipse

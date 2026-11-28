@@ -1,0 +1,24 @@
+genesis
+// "Não nos deixeis cair em tentação, mas livrai-nos do mal" (Mateus 6:13)
+// tentacao/livrai_nos captura erros de execução.
+
+parabola dividir_paes(paes, pessoas) {
+    ressuscitar paes / pessoas;
+}
+
+tentacao {
+    pregar "Cada um recebe " + dividir_paes(10, 4) + " pães.";
+    pregar "Cada um recebe " + dividir_paes(10, 0) + " pães.";
+    pregar "Esta linha nunca é pregada.";
+} livrai_nos (mal) {
+    pregar "Livrai-nos do mal: " + mal;
+}
+
+batizar lista = [1, 2, 3];
+tentacao {
+    pregar lista[7];
+} livrai_nos (mal) {
+    pregar "Livrai-nos do mal: " + mal;
+}
+pregar "O programa seguiu em paz.";
+apocalipse

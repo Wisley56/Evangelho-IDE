@@ -1,0 +1,24 @@
+genesis
+// A Parábola dos Talentos (Mateus 25:14-30)
+// Cada servo recebe talentos e os multiplica.
+
+mandamento RENDIMENTO = 2;
+
+parabola multiplicar_talentos(talentos) {
+    ressuscitar talentos * RENDIMENTO;
+}
+
+batizar servos = ["Primeiro servo", "Segundo servo", "Terceiro servo"];
+batizar recebidos = [5, 2, 1];
+
+multiplicai i de 0 ate tamanho(servos) - 1 {
+    batizar t = recebidos[i];
+    discernir (i == 2) {
+        pregar servos[i] + " enterrou seu talento e continuou com " + t + ".";
+    } senao {
+        pregar servos[i] + " recebeu " + t + " e devolveu " + multiplicar_talentos(t) + "!";
+    }
+}
+
+pregar "Muito bem, servo bom e fiel. (Mateus 25:21)";
+apocalipse

@@ -1,0 +1,9 @@
+genesis
+// O Evangelho da liturgia de hoje, buscado na internet.
+// Sem conexão, o interpretador usa uma leitura salva ou uma passagem embutida.
+pregar evangelho_do_dia();
+
+// Também é possível escolher a data: (dia, mes) ou (dia, mes, ano)
+batizar natal = evangelho_do_dia(25, 12, 2025);
+pregar "O Evangelho do Natal tem " + tamanho(natal) + " caracteres.";
+apocalipse
