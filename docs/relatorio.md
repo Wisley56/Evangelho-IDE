@@ -230,10 +230,6 @@ passagem embutida.
 * **REPL** (`python main.py`): console interativo que mantém o estado entre comandos,
   aceita blocos em várias linhas e mostra o valor de expressões soltas.
 
-## 6. Dificuldades e aprendizados
-
-Segue um texto para a seção 6, em primeira pessoa e linguagem simples. Os episódios citados aconteceram de verdade durante o desenvolvimento, então você consegue mostrá-los no código e explicá-los se o professor perguntar. Ajuste as frases ao seu jeito de escrever.
-
 ---
 
 ## 6. Dificuldades e aprendizados
