@@ -7,7 +7,7 @@
 > *"No princípio era o Verbo."* — João 1:1
 
 **Evangelho** é uma linguagem de programação temática, inspirada na vida e nos
-ensinamentos de Jesus Cristo, com interpretador completo em Python:
+ensinamentos de Jesus Cristo. Vem com interpretador completo em Python:
 **analisador léxico → sintático → semântico → interpretador**, além de **IDE gráfica**,
 **REPL** e **mensagens de erro com versículos**.
 
@@ -26,7 +26,8 @@ apocalipse
 
 ## Como rodar
 
-Requisito: **Python 3.10+** (só a biblioteca padrão). No Windows, use `py` no lugar de `python` se preciso.
+Requisito: **Python 3.10+** (só a biblioteca padrão). No Windows, use `py` no lugar de
+`python`.
 
 ```powershell
 py main.py --ide
@@ -46,7 +47,7 @@ py -m unittest discover tests
 
 ### Executável da IDE (Windows)
 
-`dist\EvangelhoIDE.exe` roda sem precisar de Python instalado. Para gerá-lo de novo
+`dist\EvangelhoIDE.exe` roda sem precisar de Python instalado. Pra gerá-lo de novo
 (usa o PyInstaller):
 
 ```powershell
@@ -71,7 +72,8 @@ powershell -ExecutionPolicy Bypass -File gerar_exe.ps1
 | `e` / `ou` / `nao` | and / or / not |
 
 Funções nativas: `tamanho`, `texto`, `numero`, `tipo`, `acrescentar`, `remover`,
-`aleatorio`, `raiz`, `arredondar` e `evangelho_do_dia` (Evangelho da liturgia do dia, via internet, com reserva offline).
+`aleatorio`, `raiz`, `arredondar` e `evangelho_do_dia` (traz o Evangelho da liturgia do dia
+via internet, com fallback offline).
 
 ## Estrutura
 

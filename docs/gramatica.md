@@ -1,7 +1,7 @@
 # Gramática da linguagem Evangelho
 
 Notação **EBNF**: `{ x }` = zero ou mais repetições, `[ x ]` = opcional, `|` = alternativa,
-`"x"` = símbolo terminal (token). Os não-terminais estão em minúsculas.
+`"x"` = símbolo terminal (token). Não-terminais estão em minúsculas.
 
 ## 1. Especificação léxica (tokens)
 
@@ -9,7 +9,7 @@ Notação **EBNF**: `{ x }` = zero ou mais repetições, `[ x ]` = opcional, `|`
 |---|---|---|
 | `NUMERO` | `[0-9]+ ( "." [0-9]+ )?` | inteiro ou real (`12`, `3.14`) |
 | `TEXTO` | `" ( [^"\\\n] \| \\[nt"\\] )* "` | escapes: `\n` `\t` `\"` `\\` |
-| `IDENT` | `[letra_] [letra dígito _]*` | aceita letras acentuadas (`pão`) |
+| `IDENT` | `[letra_] [letra dígito _]*` | aceita letras acentuadas (tipo `pão`) |
 | palavras reservadas | ver tabela abaixo | têm prioridade sobre `IDENT` |
 | operadores | `+ - * / % = == != < <= > >=` | maior casamento (`<=` antes de `<`) |
 | delimitadores | `( ) { } [ ] , ;` | |
@@ -98,32 +98,33 @@ argumentos     = expressao { "," expressao } ;
 | 8 | `-` (unário) | direita |
 | 9 | chamada `f(...)`, índice `x[i]` | esquerda |
 
-A gramática é **LL(1)** em quase todos os pontos: cada comando começa com uma palavra
-reservada diferente. A única decisão que precisa olhar adiante é `atrib_ou_expr`: o
-analisador lê uma expressão e, se o próximo token for `=`, verifica se ela é um `alvo`
-válido (variável ou posição de lista) e a transforma em atribuição.
+A gramática é **LL(1)** na maioria: cada comando começa com uma palavra reservada 
+diferente. A única decisão que precisa olhar adiante é `atrib_ou_expr`: o analisador lê
+uma expressão e, se o próximo token for `=`, verifica se é um `alvo` válido (variável ou
+posição de lista) e transforma em atribuição.
 
 ## 3. Regras semânticas (verificadas antes da execução)
 
-1. Todo nome precisa ser declarado (`batizar`, `mandamento`, `parabola`, parâmetro,
+1. Todo nome precisa estar declarado (`batizar`, `mandamento`, `parabola`, parâmetro,
    variável do `multiplicai` ou do `livrai_nos`) antes de ser usado.
 2. Um nome não pode ser declarado duas vezes no **mesmo** escopo (escopos internos podem
-   esconder nomes externos).
+   esconder nomes de fora).
 3. `mandamento` não pode receber nova atribuição nem ser alvo de `ouvir`.
 4. `ressuscitar` só dentro de `parabola`; `consumado` e `perdoai` só dentro de `vigiai`
    ou `multiplicai`.
 5. Chamadas a parábolas e funções nativas devem ter o número certo de argumentos.
-6. Parábolas são elevadas (*hoisting*) dentro do seu escopo — podem ser chamadas antes
-   da declaração, o que permite recursão mútua.
-7. Divisão por zero literal (`x / 0`) é detectada em tempo de compilação.
+6. Parábolas sofrem *hoisting* dentro do seu escopo — podem ser chamadas antes da
+   declaração, permitindo recursão mútua.
+7. Divisão por zero literal (`x / 0`) é detectada em compilação.
 
 ## 4. Semântica de execução (resumo)
 
 * Tipos dinâmicos: número, texto, verdade (`luz`/`trevas`), lista, `nada` e parábola.
-* `+` soma números, concatena listas e, se um dos lados for texto, concatena como texto.
-* `/` entre inteiros com resultado exato dá inteiro (`10 / 2 = 5`); senão, real (`10 / 4 = 2.5`).
+* `+` soma números, concatena listas e, se um lado for texto, concatena tudo como texto.
+* `/` entre inteiros com resultado exato dá inteiro (`10 / 2 = 5`); senão, real 
+  (`10 / 4 = 2.5`).
 * São considerados falsos: `trevas`, `nada`, `0`, `""` e `[]`. O resto é verdadeiro.
-* `multiplicai i de a ate b` inclui os dois extremos; sem `passo`, conta para trás
-  sozinho quando `a > b`.
-* Erros de execução (divisão por zero, índice fora da lista, tipos incompatíveis) podem
-  ser capturados por `tentacao { } livrai_nos (mal) { }`; `mal` recebe a mensagem.
+* `multiplicai i de a ate b` inclui os dois extremos; sem `passo`, se `a > b` conta pra trás
+  sozinho.
+* Erros em tempo de execução (divisão por zero, índice fora da lista, tipos incompatíveis)
+  podem ser capturados por `tentacao { } livrai_nos (mal) { }`; `mal` recebe a mensagem.
