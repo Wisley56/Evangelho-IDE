@@ -11,6 +11,18 @@ ensinamentos de Jesus Cristo. Vem com interpretador completo em Python:
 **analisador léxico → sintático → semântico → interpretador**, além de **IDE gráfica**,
 **REPL** e **mensagens de erro com versículos**.
 
+## 🎬 Apresentação
+
+<p align="center">
+  <a href="video/apresentacao.mp4">
+    <img src="video/capa.png" alt="Assista à apresentação da linguagem Evangelho (7min30)" width="720">
+  </a>
+</p>
+
+<p align="center">
+  <a href="video/apresentacao.mp4"><b>▶ Assistir à apresentação</b></a> (MP4, 7min30)
+</p>
+
 ```
 genesis
 parabola fatorial(n) {
